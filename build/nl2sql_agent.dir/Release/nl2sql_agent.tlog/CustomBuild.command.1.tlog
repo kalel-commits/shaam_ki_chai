@@ -1,0 +1,10 @@
+^E:\DBMS_CP\NL2SQL_AGENT\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/dbms_cp/nl2sql_agent -BE:/dbms_cp/nl2sql_agent/build --check-stamp-file E:/dbms_cp/nl2sql_agent/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

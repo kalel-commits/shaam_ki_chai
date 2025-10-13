@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\dbms_cp\nl2sql_agent\build\CMakeFiles\271b4d41b78c0f0520a7d2b7c557f221\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{92583127-6D94-318E-B9E1-7517AA353324}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
