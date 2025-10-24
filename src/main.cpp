@@ -6,24 +6,13 @@
 #include <string>
 #include <vector>
 
-// Function to get API Key - only checks for GEMINI_API_KEY
-std::string getAPIKey() {
-    const char* geminiKey = std::getenv("GEMINI_API_KEY");
-    if (geminiKey != nullptr && !std::string(geminiKey).empty()) {
-        std::cout << "[Config] Using API Key from GEMINI_API_KEY." << std::endl;
-        return std::string(geminiKey);
-    }
-
-    // NOTE: Fallback removed to ensure only the correct Gemini key is used.
-    throw std::runtime_error("API key not set. Please set the GEMINI_API_KEY environment variable. The client is configured for the Gemini API.");
-}
+// No API key is required - T5-only mode
 
 int main() {
     std::cout << "--- NL2SQL Agent Initializing ---" << std::endl;
 
     try {
-        // --- API Key Configuration ---
-        const std::string API_KEY = getAPIKey();
+        // --- Model-Only Configuration (no API key required) ---
 
         // --- Database Configuration ---
         const std::string DB_HOST = "127.0.0.1:33060"; 
@@ -39,8 +28,24 @@ int main() {
         }
         const std::string DB_PASS = std::string(dbPassEnv);
 
+        // --- Model Configuration ---
+        // Check for T5 server URL (preferred for T5 models)
+        const char* t5ServerEnv = std::getenv("T5_SERVER_URL");
+        std::string t5ServerUrl = t5ServerEnv ? std::string(t5ServerEnv) : "";
+        
+        // Check for local model path (optional)
+        const char* modelPathEnv = std::getenv("MODEL_PATH");
+        std::string modelPath = modelPathEnv ? std::string(modelPathEnv) : "";
+        
+        if (!t5ServerUrl.empty()) {
+            std::cout << "[Config] Using T5 server: " << t5ServerUrl << std::endl;
+        } else if (!modelPath.empty()) {
+            std::cout << "[Config] Using local model from: " << modelPath << std::endl;
+        } else {
+            std::cout << "[Config] Using API client (Gemini). Set T5_SERVER_URL or MODEL_PATH to use local model." << std::endl;
+        }
 
-        NL2SQLAgent agent(API_KEY, DB_HOST, DB_USER, DB_PASS, DB_NAME);
+        NL2SQLAgent agent(DB_HOST, DB_USER, DB_PASS, DB_NAME, modelPath, t5ServerUrl);
 
         std::cout << "\nAgent setup successful." << std::endl;
 
